@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Tibuame El Protector">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE3A0"/>
+      <stop offset=".55" stop-color="#F2B84B"/>
+      <stop offset="1" stop-color="#C9922B"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 5 L59 55 H5 Z" fill="rgba(108,71,224,.12)" stroke="url(#g)" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M32 24 L38.5 29 L38.5 41 L32 46 L25.5 41 L25.5 29 Z" fill="#6C47E0"/>
+  <path d="M32 24 L38.5 29 L32 34 L25.5 29 Z" fill="#8E6BFF"/>
+  <path d="M32 34 L38.5 29 L38.5 41 L32 46 Z" fill="#4A2FB0"/>
+  <path d="M32 34 L25.5 29 L25.5 41 L32 46 Z" fill="#6C47E0"/>
+  <circle cx="29.5" cy="29" r="1" fill="#fff"/>
+</svg>
