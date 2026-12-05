@@ -5,3 +5,5 @@ node_modules
 *.log
 Thumbs.db
 .DS_Store
+# Material crudo del cliente (chat de WhatsApp y originales): nunca se publica
+cambios/

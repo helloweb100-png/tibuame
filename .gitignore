@@ -7,3 +7,5 @@ Thumbs.db
 .DS_Store
 *.log
 .cache/
+# Material crudo del cliente (chat de WhatsApp y originales): nunca se publica
+cambios/

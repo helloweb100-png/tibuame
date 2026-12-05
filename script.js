@@ -881,6 +881,46 @@ safe('pie', () => {
   if (top) top.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
 });
 
+/* =========================================================
+   Catálogo de meditaciones: pestañas accesibles (flechas, Inicio y Fin)
+   Sin JS, el CSS oculta la tira y todos los paneles quedan a la vista.
+   ========================================================= */
+safe('catalogo', () => {
+  const tabs = $$('.cat-tabs [role="tab"]');
+  const panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
+  if (!tabs.length || panels.some(p => !p)) return;
+  const bar = tabs[0].parentElement;
+  const center = t => bar.scrollTo({ left: t.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+  const select = (i, focus) => {
+    tabs.forEach((t, k) => {
+      t.setAttribute('aria-selected', String(k === i));
+      t.tabIndex = k === i ? 0 : -1;
+      panels[k].hidden = k !== i;
+    });
+    if (focus) tabs[i].focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => { select(i); center(t); });
+    t.addEventListener('keydown', e => {
+      let n = null;
+      if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') n = 0;
+      else if (e.key === 'End') n = tabs.length - 1;
+      if (n === null) return;
+      e.preventDefault(); select(n, true); center(tabs[n]);
+    });
+  });
+  const fromHash = tabs.findIndex(t => '#' + t.getAttribute('aria-controls') === location.hash);
+  select(fromHash > -1 ? fromHash : 0);
+});
+
+/* ---------- Experiencias: al dar play a un video, el otro se pausa ---------- */
+safe('videos', () => {
+  const vids = $$('.exp-video video');
+  vids.forEach(v => v.addEventListener('play', () => vids.forEach(o => { if (o !== v) o.pause(); })));
+});
+
 /* ---------- Arranque ---------- */
 safe('arranque', () => {
   measurePins();
