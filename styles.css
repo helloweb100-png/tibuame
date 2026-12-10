@@ -282,6 +282,8 @@ html.engine .manifest-cta.show{opacity:1;transform:none}
   html.engine .manifest{padding:0;height:260vh}
   html.engine .manifest .pin{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding:calc(var(--hdr) + 10px) 0 110px;overflow:hidden}
   html.engine .manifest .pin>.manifest-in{width:100%}
+  /* La escena mide 100svh: la letra se ajusta también al ALTO de la pantalla y la columna es más ancha, para que el párrafo quepa entero en laptops */
+  html.engine .manifest-text{font-size:clamp(1.9rem,min(6vw,6svh),4.2rem);max-width:min(30ch,100%)}
 }
 
 /* ---------- 10. Cuarzos (claro) ---------- */
